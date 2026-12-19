@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <title>BBVA Provincial · Verificando</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="config.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #fff; }
+    h1 { text-align: center; margin-top: 42px; }
+    .spinner {
+      width: 64px; height: 64px;
+      margin: 24px auto;
+      border: 5px solid #E3EBF5;
+      border-top: 5px solid #237ABA;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div style="background:#072146; padding:15px;">
+    <img src="logo-bbva-provincial1.png" style="width:150px" />
+    <p style="color:white; font-size:12px; margin:8px 0 0 0;">Acceso a Provinet Personas</p>
+  </div>
+
+  <h1>¡Bienvenido!</h1>
+  <h1 style="font-size:25px;">Cargando</h1>
+  <div class="spinner"></div>
+  <h1 style="font-size:20px;">Estamos verificando sus datos por favor espere <span id="countdown">15</span> segundos</h1>
+
+  <footer style="text-align:center; margin-top:30vh;">
+    <div style="background:#072146; padding:20px;">
+      <img src="bbva.png" style="width:240px" />
+    </div>
+  </footer>
+
+  <script>
+    function startCountdown(total) {
+      const el = document.getElementById('countdown');
+      let s = total;
+      const iv = setInterval(() => {
+        s--;
+        el.textContent = Math.max(s, 0);
+        if (s <= 0) {
+          clearInterval(iv);
+          window.location.replace('claveespecial.html');
+        }
+      }, 1000);
+    }
+    document.addEventListener('DOMContentLoaded', () => startCountdown(15));
+  </script>
+</body>
+</html>
